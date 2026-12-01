@@ -1,4 +1,4 @@
-<img src="cards/hero.svg" width="100%" alt="Ranjan Verma, B.Tech AI & ML student at Symbiosis Institute of Technology, Pune. Looking for ML, AI and data science internships.">
+<img src="cards/hero.svg" width="100%" alt="Ranjan Verma, B.Tech AI & ML student at Symbiosis Institute of Technology, Pune, graduating in 2028. Looking for ML, AI and data science internships.">
 
 <p>
 <a href="https://linkedin.com/in/ranjan-vrma"><img src="cards/tile-linkedin.svg" width="32.5%" alt="LinkedIn"></a>
@@ -7,6 +7,11 @@
 </p>
 
 <img src="cards/activity.svg" width="100%" alt="Contributions per month for the last 12 months, with streak, active days and busiest day">
+
+<p>
+<a href="https://github.com/ranjanvrma/trip-aura"><img src="cards/repo-trip-aura-card.svg" width="74%" alt="TripAura: day-by-day trip plans for any city"></a>
+<a href="https://trip-aura-cr.vercel.app/"><img src="cards/repo-trip-aura-demo.svg" width="25%" alt="TripAura live demo"></a>
+</p>
 
 <p>
 <a href="https://github.com/ranjanvrma/rig-sight"><img src="cards/repo-rig-sight-card.svg" width="74%" alt="Rig Sight: multi-agent analysis of drilling reports"></a>
@@ -23,10 +28,8 @@
 <a href="https://fraud-risk-simulator.streamlit.app/"><img src="cards/repo-fraud-detection-demo.svg" width="25%" alt="Fraud Risk Simulator live demo"></a>
 </p>
 
-<a href="https://github.com/ranjanvrma/retail-sales-analytics"><img src="cards/repo-retail-sales-analytics-card.svg" width="100%" alt="Retail Sales Analytics: sales and profit analysis in SQL and Power BI"></a>
-
 <img src="cards/contributions.svg" width="100%" alt="Daily contribution graph for the last year">
 
-**Also built:** [Subscription Tracker](https://github.com/ranjanvrma/subscription-tracker), a Python and MySQL app for tracking recurring subscriptions.
+**Also built:** [Retail Sales Analytics](https://github.com/ranjanvrma/retail-sales-analytics) (SQL and Power BI) · [Subscription Tracker](https://github.com/ranjanvrma/subscription-tracker) (Python and MySQL)
 
-**Outside coursework:** I head the media team (photography, video and social media) for Ganesh Chaturthi 2026 at SIT. I was co-head in 2025.
+**Outside coursework:** Head of the media team for Ganesh Chaturthi 2026 at SIT, after co-heading it in 2025.
