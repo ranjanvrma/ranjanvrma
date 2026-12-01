@@ -40,7 +40,7 @@ PROFILE = {
     "login": "ranjanvrma",
     "name": "Ranjan Verma",
     "line": "B.Tech AI & ML student at Symbiosis Institute of Technology, Pune, graduating "
-            "in 2028. I build multi-agent systems and RAG apps, and I deploy them.",
+            "in 2028. I build ML models, RAG apps and multi-agent systems, and I deploy them.",
     "status": "Looking for ML, AI and data science internships",
     # Optional. Any jpg/png/webp; it is embedded, so keep it small (~300px square).
     "portrait": "assets/portrait.jpg",
@@ -59,45 +59,49 @@ TILES = [
 # a button panel shown beside the card in the README.
 REPOS = [
     {
+        "slug": "trip-aura",
+        "name": "TripAura",
+        "tagline": "Day-by-day trip plans for any city",
+        "text": "Turns a city, dates, budget, interests, diet and pace, or one typed sentence, into "
+                "a full itinerary. Pulls places from four open map sources in parallel, scores each "
+                "for fit and orders every day's stops to cut travel, within opening hours and "
+                "budget. Built as a two-person team.",
+        "tags": ["FastAPI", "React", "TypeScript", "DuckDB", "Embeddings", "Azure"],
+        "stat": ("34k+", "cities supported, with no API key"),
+        "demo": "https://trip-aura-cr.vercel.app/",
+    },
+    {
         "slug": "rig-sight",
         "name": "Rig Sight",
         "tagline": "Multi-agent analysis of drilling reports",
-        "text": "Reads Daily Drilling Reports and tracks non-productive time (NPT) across six "
-                "categories. Planner, research, executor and critic agents share state and "
-                "check each other's output. All calculations run in plain Python, not in the model.",
+        "text": "Reads Daily Drilling Reports and finds non-productive time (NPT) across six "
+                "categories. Planner, research, executor and critic agents share one state, and an "
+                "engineer approves every result. The model only labels lines; Python does the maths.",
         "tags": ["LangGraph", "LangChain", "FastAPI", "Groq", "Pytest"],
-        "stat": ("0.067 h", "NPT error on 15 synthetic reports. Caught every planted mistake."),
+        "stat": ("0.07 h", "NPT error per report, vs 0.57 h for a single-prompt chatbot"),
         "demo": "https://rig-sight.onrender.com/",
     },
     {
         "slug": "docmind",
         "name": "DocMind",
         "tagline": "Question answering over PDFs, with citations",
-        "text": "Splits PDFs into chunks and indexes them for semantic search. Every answer cites "
-                "its source, and if the documents don't contain the answer, it says so. Sessions "
-                "are isolated, requests are rate-limited and API keys stay on the server.",
-        "tags": ["FastAPI", "React", "FAISS", "ONNX", "OpenRouter"],
+        "text": "Chunks PDFs, embeds them with MiniLM on ONNX Runtime and searches them with FAISS. "
+                "Every citation is checked against the passages the model was given, and if the "
+                "documents don't hold the answer, it says so instead of guessing.",
+        "tags": ["FastAPI", "React", "FAISS", "ONNX", "Docker"],
+        "stat": ("0.85", "Hit@1 retrieval after tuning chunk size"),
         "demo": "https://docmind-gmjl.onrender.com",
     },
     {
         "slug": "fraud-detection",
         "name": "Fraud Risk Simulator",
         "tagline": "Transaction fraud model with a scoring app",
-        "text": "Built behavioural features and trained a Random Forest, using SMOTE for the class "
-                "imbalance. A FastAPI service serves the predictions, and a Streamlit app returns "
-                "a fraud-risk score for each transaction.",
-        "tags": ["Scikit-learn", "Pandas", "FastAPI", "Streamlit"],
-        "stat": ("6M+", "transactions analysed"),
+        "text": "Engineered balance-based features on 6.3M PaySim transactions and compared Random "
+                "Forest with XGBoost, using class weights for the imbalance. A FastAPI service and "
+                "a Streamlit app score each transaction and explain the risk.",
+        "tags": ["Scikit-learn", "XGBoost", "FastAPI", "Streamlit", "Docker"],
+        "stat": ("99.5%", "of fraud caught on 1.27M test transactions"),
         "demo": "https://fraud-risk-simulator.streamlit.app/",
-    },
-    {
-        "slug": "retail-sales-analytics",
-        "name": "Retail Sales Analytics",
-        "tagline": "Sales and profit analysis in SQL and Power BI",
-        "text": "Cleaned a retail sales dataset and worked out what drives sales and profit across "
-                "products, customers and regions, using SQL with CTEs, joins and window functions. "
-                "The results are in an interactive Power BI dashboard.",
-        "tags": ["SQL", "Power BI", "Power Query", "Python"],
     },
 ]
 # --------------------------------------------------------------------------- theme
@@ -456,7 +460,7 @@ def repo(i: int, r: dict) -> list[Card]:
         pills.append((tag, x, y, pw))
         x += pw + 8
     h = y + 24 + 34
-        c = Card(f"repo-{r['slug']}-card", w, h, f"{r['name']}: {r['tagline']}. {r['text']}")
+    c = Card(f"repo-{r['slug']}-card", w, h, f"{r['name']}: {r['tagline']}. {r['text']}")
 
     body = c.text(pad, 62, r["name"], 24, 800) + c.text(pad, 90, r["tagline"], 15, 700, "acc")
     body += "".join(c.text(pad, 124 + j * 22, ln, 14, 400, "mut") for j, ln in enumerate(lines))
@@ -507,7 +511,7 @@ def graph(days) -> Card:
     c = Card("contributions", W, h, f"Contribution graph: {total} contributions from "
              f"{first:%d %b %Y} to {days[-1][0]:%d %b %Y}.")
 
-        head = c.text(x0, 42, "Contributions by day", 15, 700)
+    head = c.text(x0, 42, "Contributions by day", 15, 700)
     lx = W - x0
     head += c.text(lx, 42, "More", 11, 400, "mut", "end")
     lx -= width_of("More", 11) + 6 + 4 * (cell + 3) + cell
@@ -537,7 +541,7 @@ def graph(days) -> Card:
 def preview(cards: list[Card]) -> None:
     by = {c.name: c for c in cards}
     tiles = "".join(f'<img src="{t}.svg" width="32.5%"> ' for t in by if t.startswith("tile-"))
-        repos = "".join(
+    repos = "".join(
         f'<p style="margin:0"><img src="repo-{r["slug"]}-card.svg" width="{SPLIT[0]}%"> '
         f'<img src="repo-{r["slug"]}-demo.svg" width="{SPLIT[1]}%"></p>' if r.get("demo")
         else f'<img src="repo-{r["slug"]}-card.svg" width="100%">' for r in REPOS)
